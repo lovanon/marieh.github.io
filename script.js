@@ -5,10 +5,12 @@ const certificates = [
   { title: 'Data Analytics Essentials', issuer: 'Cisco Networking Academy', type: 'Certification', date: '', detail: '', description: '', src: 'images/certificates/cisco-data-analytics.jpg', link: '', folder: 'Cisco' },
   { title: 'Digital Safety and Security Awareness', issuer: 'Cisco Networking Academy', type: 'Certification', date: '', detail: '', description: '', src: 'images/certificates/cisco-digital-safety.jpg', link: '', folder: 'Cisco' },
   { title: 'Programming (Java) NC III', issuer: 'TESDA', type: 'Certification', date: 'January 2025', detail: '360 hours of training', description: '', src: 'images/certificates/tesda-java-nciii.jpg', link: '', folder: 'TESDA' },
-  { title: 'AWS Well-Architected Framework: Building Secure & Scalable Cloud Solutions', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 7, 2025', detail: 'Certificate of Participation', description: 'An introduction to AWS’s best-practice framework for designing cloud systems that are secure, reliable, and scalable.', src: 'images/certificates/webinar-aws-well-architected.jpg', link: '', folder: 'Webinar' },
-  { title: 'Threats to Trust: How ISO 27001 Strengthens Cybersecurity & Reduces Risks', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 14, 2025', detail: 'Certificate of Participation', description: 'A session on how the ISO 27001 information security standard helps organizations spot cybersecurity threats and reduce risk.', src: 'images/certificates/webinar-iso-27001.jpg', link: '', folder: 'Webinar' },
-  { title: 'AWS Security Best Practices: Safeguarding Your Cloud Environment', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 15, 2025', detail: 'Certificate of Participation', description: 'A session on best practices for keeping cloud environments on AWS secure.', src: 'images/certificates/webinar-aws-security.jpg', link: '', folder: 'Webinar' },
-  { title: 'Generative AI for Developers', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 17, 2025', detail: 'Certificate of Participation', description: 'A session on how developers can use generative AI tools in their work.', src: 'images/certificates/webinar-genai-developers.jpg', link: '', folder: 'Webinar' }
+  { title: 'Supervised Industry Learning: Programming (Java) NC III', issuer: 'Ollopa Corporation', type: 'Training', date: 'February 19 – March 12, 2025', detail: '120 training hours · Certificate of Enterprise Training Completion', description: 'Industry-based learning for the Programming (Java) NC III qualification, applying object-oriented analysis and design and building Java applications.', src: 'images/certificates/ollopa-sil-java.jpg', link: '', folder: 'TESDA' },
+  { title: 'AWS Well-Architected Framework: Building Secure & Scalable Cloud Solutions', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 7, 2025', detail: 'Certificate of Participation', description: 'An introduction to AWS’s best-practice framework for designing cloud systems that are secure, reliable, and scalable.', src: 'images/certificates/webinar-aws-well-architected.jpg', link: '', folder: 'Seminars & Webinars' },
+  { title: 'Threats to Trust: How ISO 27001 Strengthens Cybersecurity & Reduces Risks', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 14, 2025', detail: 'Certificate of Participation', description: 'A session on how the ISO 27001 information security standard helps organizations spot cybersecurity threats and reduce risk.', src: 'images/certificates/webinar-iso-27001.jpg', link: '', folder: 'Seminars & Webinars' },
+  { title: 'AWS Security Best Practices: Safeguarding Your Cloud Environment', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 15, 2025', detail: 'Certificate of Participation', description: 'A session on best practices for keeping cloud environments on AWS secure.', src: 'images/certificates/webinar-aws-security.jpg', link: '', folder: 'Seminars & Webinars' },
+  { title: 'Generative AI for Developers', issuer: 'Koenig Solutions', type: 'Webinar', date: 'April 17, 2025', detail: 'Certificate of Participation', description: 'A session on how developers can use generative AI tools in their work.', src: 'images/certificates/webinar-genai-developers.jpg', link: '', folder: 'Seminars & Webinars' },
+  { title: 'Freelancing Basics 101: A BUeño’s Guide to Starting Their Freelance Journey', issuer: 'BU Polangui (TSA and BUILDS)', type: 'Seminar', date: 'February 20, 2026', detail: 'Certificate of Participation · Seminar and workshop', description: 'An on-campus seminar and workshop-oriented guided session on starting a freelance career.', src: 'images/certificates/seminar-freelancing-basics-101.jpg', link: '', folder: 'Seminars & Webinars' }
 ];
 
 const showcase = certificates
@@ -120,9 +122,12 @@ function createCertificateCard(certificate, index, positionInFolder) {
 
   const info = document.createElement('div');
   info.className = 'certificate-card-info';
+  const typeBadge = document.createElement('span');
+  typeBadge.className = 'certificate-type-badge';
+  typeBadge.textContent = certificate.type;
   const title = document.createElement('h4');
   title.textContent = certificate.title;
-  info.appendChild(title);
+  info.append(typeBadge, title);
 
   const metadata = [certificate.issuer, certificate.date].filter(Boolean).join(' · ');
   if (metadata) {

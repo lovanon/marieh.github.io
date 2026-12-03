@@ -317,9 +317,11 @@ section { padding: 100px 0; position: relative; overflow: hidden; }
   border-radius: 16px; background: var(--folder-background);
 }
 .certificate-folder-tab {
-  position: absolute; z-index: 3; top: -19px; left: 16px; max-width: 70%;
+  position: absolute; z-index: 3; top: -19px; left: 16px; display: block; box-sizing: border-box;
+  max-width: calc(100% - 32px);
   padding: 5px 16px 7px; border-radius: 10px 10px 0 0; color: var(--folder-text);
-  isolation: isolate; font-size: .85rem; font-weight: 700; white-space: nowrap;
+  isolation: isolate; font-size: .85rem; font-weight: 700; line-height: 1.15; white-space: normal;
+  overflow-wrap: anywhere;
 }
 .certificate-folder-tab::before {
   position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--folder-background);
@@ -331,7 +333,9 @@ section { padding: 100px 0; position: relative; overflow: hidden; }
   background: var(--folder-background); color: var(--folder-text);
   transform-origin: 50% 0; transform-style: preserve-3d; transition: transform .4s ease;
 }
-.certificate-folder-name { font: 1.8rem/1.1 var(--display); }
+.certificate-folder-name {
+  max-width: 100%; font: clamp(1.25rem, 3.5vw, 1.8rem)/1.1 var(--display); overflow-wrap: anywhere;
+}
 .certificate-folder-count { margin-top: 7px; font-size: .84rem; }
 .certificate-folder-hint { align-self: flex-end; margin-top: auto; font-size: .8rem; font-weight: 700; }
 .certificate-folder-button[aria-expanded="true"] { outline: 3px solid var(--red); outline-offset: 2px; }
@@ -407,6 +411,11 @@ section { padding: 100px 0; position: relative; overflow: hidden; }
   opacity: 0; transition: opacity .2s ease; pointer-events: none;
 }
 .certificate-card-info { padding: 4px 3px 0; }
+.certificate-type-badge {
+  display: inline-flex; align-items: center; margin-bottom: 8px; padding: 3px 10px;
+  border: 1px solid var(--blue); border-radius: 999px; background: transparent; color: var(--ivory);
+  font-size: .7rem; font-weight: 700; line-height: 1.2;
+}
 .certificate-card h4 {
   margin-bottom: 6px; color: var(--ivory); font-size: clamp(1.25rem, 1.7vw, 1.65rem); line-height: 1.16;
 }
