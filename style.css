@@ -568,6 +568,7 @@ section { padding: 100px 0; position: relative; overflow: hidden; }
 .skills-grid .skill-card {
   --skill-delay: 0s;
   --number-color: var(--plum);
+  --number-stroke: var(--plum);
   --pill-background: var(--plum);
   --pill-color: var(--ivory);
   position: relative;
@@ -590,18 +591,27 @@ section { padding: 100px 0; position: relative; overflow: hidden; }
 .skill-card:nth-child(5) { --skill-delay: 480ms; }
 .skill-card:nth-child(6) { --skill-delay: 600ms; }
 .skills-grid .skill-card.in { transition-delay: var(--skill-delay); }
-.skill-card--plum {
+#skills .skills-grid .skill-card--plum {
   --number-color: var(--blue);
+  --number-stroke: rgba(234, 196, 219, .6);
   --pill-background: var(--blue);
   --pill-color: var(--plum);
   background: var(--plum);
   color: var(--ivory);
 }
-.skill-card--blue {
+#skills .skills-grid .skill-card--blue {
+  --number-color: var(--plum);
+  --number-stroke: var(--plum);
+  --pill-background: var(--plum);
+  --pill-color: var(--ivory);
   background: var(--blue);
   color: var(--plum);
 }
-.skill-card--ivory {
+#skills .skills-grid .skill-card--ivory {
+  --number-color: var(--plum);
+  --number-stroke: var(--plum);
+  --pill-background: var(--plum);
+  --pill-color: var(--ivory);
   background: var(--ivory);
   border: 3px solid var(--plum);
   color: var(--plum);
@@ -610,14 +620,14 @@ section { padding: 100px 0; position: relative; overflow: hidden; }
   position: absolute;
   top: 16px;
   right: 16px;
-  z-index: -1;
+  z-index: 1;
   color: var(--number-color);
   font-family: var(--display);
   font-size: 4rem;
   line-height: 1;
   opacity: .5;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 2px currentColor;
+  -webkit-text-stroke: 2px var(--number-stroke);
   pointer-events: none;
   transition: color .25s ease, opacity .25s ease, -webkit-text-fill-color .25s ease, -webkit-text-stroke-width .25s ease;
 }
